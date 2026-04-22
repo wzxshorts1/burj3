@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Burj Al Mas — Real Estate · Sharjah UAE</title>
+<meta name="description" content="Burj Al Mas Real Estate — Sharjah's premier luxury property agency. Buying, selling, renting, investing across the UAE."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --e900:#0a1f0f;
+  --e800:#0f2d16;
+  --e700:#14401f;
+  --e600:#1a5429;
+  --e500:#1e6b30;
+  --e400:#2a8a3e;
+  --e300:#3dab54;
+  --e200:#7dcb8e;
+  --e100:#c2e8ca;
+  --e50:#eef7f0;
+  --ivory:#FAFAF7;
+  --ivory2:#F4F3EE;
+  --ivory3:#ECEBe4;
+  --ink:#0D0D0B;
+  --ink2:#1A1A17;
+  --text:#3D3D38;
+  --muted:#7A7A72;
+  --muted2:#AEAEA4;
+  --border:#E2E1D8;
+  --border-e:rgba(30,107,48,0.15);
+}
+
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--ivory);color:var(--ink);overflow-x:hidden;cursor:none}
+
+/* ── CURSOR ── */
+#dot{width:6px;height:6px;background:var(--e500);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transition:transform .1s}
+#ring{width:32px;height:32px;border:1px solid var(--e400);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transition:width .3s,height .3s,border-color .3s}
+body *{cursor:none}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:2px}
+::-webkit-scrollbar-track{background:var(--ivory2)}
+::-webkit-scrollbar-thumb{background:var(--e500)}
+
+/* ── NAV ── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:900;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 56px;transition:all .4s}
+#nav.scrolled{background:rgba(250,250,247,0.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nl-mark{width:32px;height:32px;background:var(--e500);display:flex;align-items:center;justify-content:center}
+.nl-mark svg{width:16px;height:16px;fill:var(--ivory)}
+.nl-text .t1{font-family:'Syne',sans-serif;font-size:.85rem;font-weight:700;color:var(--ink);letter-spacing:.04em;display:block}
+.nl-text .t2{font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);display:block;margin-top:1px}
+.nav-links{display:flex;gap:36px}
+.nav-links a{font-size:.72rem;letter-spacing:.06em;color:var(--muted);text-decoration:none;font-weight:400;transition:color .25s}
+.nav-links a:hover{color:var(--ink)}
+.nav-right{display:flex;align-items:center;gap:20px}
+.nav-tel{font-size:.72rem;color:var(--muted);text-decoration:none;transition:color .25s;font-weight:400}
+.nav-tel:hover{color:var(--e500)}
+.nav-cta{background:var(--e500);color:var(--ivory);padding:9px 22px;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;text-decoration:none;transition:background .25s;font-family:'Syne',sans-serif}
+.nav-cta:hover{background:var(--e600)}
+.ham{display:none;flex-direction:column;gap:4px;background:none;border:none;padding:4px}
+.ham span{width:20px;height:1px;background:var(--ink);display:block;transition:all .3s}
+
+/* ── MOBILE ── */
+.mob{display:none;position:fixed;inset:0;z-index:890;background:var(--ivory);flex-direction:column;align-items:flex-start;justify-content:center;padding:56px}
+.mob.open{display:flex}
+.mob a{font-family:'Syne',sans-serif;font-size:2.5rem;font-weight:700;color:var(--ink);text-decoration:none;line-height:1.2;transition:color .25s}
+.mob a:hover{color:var(--e500)}
+.mob-close{position:absolute;top:24px;right:24px;background:none;border:none;font-size:1.2rem;color:var(--ink)}
+.mob-bottom{margin-top:48px;padding-top:32px;border-top:1px solid var(--border)}
+.mob-bottom a{font-size:.8rem;color:var(--muted);text-decoration:none}
+
+/* ── HERO ── */
+#hero{min-height:100vh;background:var(--ivory);display:grid;grid-template-columns:1fr 1fr;position:relative;padding-top:72px}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:80px 56px 80px 56px;position:relative}
+.hero-left::after{content:'';position:absolute;right:0;top:15%;bottom:15%;width:1px;background:var(--border)}
+.hero-tag{display:flex;align-items:center;gap:10px;margin-bottom:44px;animation:up .8s ease both}
+.hero-tag span{font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:var(--e500);font-weight:500}
+.hero-tag::before{content:'';width:24px;height:1px;background:var(--e500)}
+.hero-h1{font-family:'Syne',sans-serif;font-size:clamp(3rem,5.5vw,5.2rem);font-weight:800;line-height:1;color:var(--ink);animation:up .8s .1s ease both;letter-spacing:-.02em}
+.hero-h1 .em{color:var(--e500)}
+.hero-h1 .thin{font-weight:400;color:var(--muted)}
+.hero-sub{font-size:.9rem;font-weight:300;line-height:1.85;color:var(--muted);max-width:420px;margin:28px 0 44px;animation:up .8s .2s ease both}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;animation:up .8s .3s ease both}
+.btn-fill{background:var(--e500);color:var(--ivory);padding:14px 32px;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;text-decoration:none;transition:all .25s;font-family:'Syne',sans-serif;display:inline-block}
+.btn-fill:hover{background:var(--e600)}
+.btn-line{border:1px solid var(--border);color:var(--ink);padding:14px 32px;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;text-decoration:none;transition:all .25s;font-family:'Syne',sans-serif;display:inline-block;background:transparent}
+.btn-line:hover{border-color:var(--e400);color:var(--e500)}
+.hero-metrics{display:flex;gap:0;margin-top:60px;padding-top:40px;border-top:1px solid var(--border);animation:up .8s .4s ease both}
+.hm{flex:1;padding-right:28px;border-right:1px solid var(--border)}
+.hm:last-child{border-right:none;padding-right:0;padding-left:28px}
+.hm:not(:first-child){padding-left:28px}
+.hm-n{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--ink);display:block;line-height:1}
+.hm-n .unit{font-size:1.2rem;color:var(--e500)}
+.hm-l{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:6px;display:block}
+
+/* Hero right — image mosaic */
+.hero-right{position:relative;overflow:hidden;animation:fadeIn .9s .2s ease both}
+.hero-right img{width:100%;height:100%;object-fit:cover;display:block;min-height:calc(100vh - 72px)}
+.hero-right::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(250,250,247,.15) 0%,transparent 30%)}
+.hero-badge{position:absolute;bottom:40px;left:40px;background:var(--ivory);border:1px solid var(--border);padding:20px 24px;display:flex;align-items:center;gap:14px}
+.hb-icon{width:40px;height:40px;background:var(--e500);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hb-icon svg{width:18px;height:18px;fill:var(--ivory)}
+.hb-text .hb-n{font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;color:var(--ink);display:block}
+.hb-text .hb-l{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:block;margin-top:2px}
+.hero-tag-float{position:absolute;top:40px;right:40px;background:var(--e500);color:var(--ivory);padding:8px 16px;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;font-family:'Syne',sans-serif}
+
+/* ── TICKER ── */
+.ticker{background:var(--e800);height:44px;display:flex;align-items:center;overflow:hidden}
+.ticker-inner{display:flex;gap:56px;animation:ticker 22s linear infinite;white-space:nowrap}
+.ti{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(250,250,247,.5);font-weight:400;display:flex;align-items:center;gap:16px}
+.ti::before{content:'—';color:var(--e300);font-size:.5rem}
+
+/* ── SECTION BASE ── */
+section{padding:120px 0}
+.wrap{max-width:1280px;margin:0 auto;padding:0 56px}
+.sec-label{font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:var(--e500);font-weight:500;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sec-label::before{content:'';width:20px;height:1px;background:var(--e500)}
+.sec-h{font-family:'Syne',sans-serif;font-size:clamp(2rem,3.5vw,3.2rem);font-weight:800;color:var(--ink);line-height:1.05;letter-spacing:-.02em}
+.sec-h em{color:var(--e500);font-style:normal}
+.sec-p{font-size:.85rem;font-weight:300;line-height:1.9;color:var(--muted);max-width:500px;margin-top:14px}
+
+/* ── SERVICES ── */
+#services{background:var(--ivory2)}
+.svc-header{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:64px}
+.svc-list{display:flex;flex-direction:column;gap:0}
+.svc-item{display:grid;grid-template-columns:60px 1fr 1fr auto;align-items:center;gap:32px;padding:28px 0;border-bottom:1px solid var(--border);transition:background .25s;position:relative}
+.svc-item:first-child{border-top:1px solid var(--border)}
+.svc-item::after{content:'';position:absolute;left:0;top:0;bottom:0;width:0;background:var(--e50);transition:width .4s;z-index:0}
+.svc-item:hover::after{width:100%}
+.svc-item>*{position:relative;z-index:1}
+.svc-num{font-family:'Syne',sans-serif;font-size:.65rem;letter-spacing:.15em;color:var(--muted2);font-weight:600}
+.svc-name{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--ink);transition:color .25s}
+.svc-item:hover .svc-name{color:var(--e500)}
+.svc-desc{font-size:.78rem;font-weight:300;line-height:1.75;color:var(--muted)}
+.svc-arrow{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;transition:all .3s;flex-shrink:0}
+.svc-item:hover .svc-arrow{background:var(--e500);border-color:var(--e500)}
+.svc-arrow svg{width:14px;height:14px;stroke:var(--muted);fill:none;stroke-width:2;transition:stroke .3s}
+.svc-item:hover .svc-arrow svg{stroke:var(--ivory)}
+
+/* ── PROPERTIES ── */
+#properties{background:var(--ivory)}
+.prop-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:56px}
+.prop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.p-card{background:var(--ivory);overflow:hidden;display:flex;flex-direction:column;transition:background .3s}
+.p-card:hover{background:var(--ivory2)}
+.p-img{position:relative;overflow:hidden}
+.p-img img{width:100%;display:block;object-fit:cover;transition:transform .6s}
+.p-img img{height:260px}
+.p-card.tall .p-img img{height:360px}
+.p-card:hover .p-img img{transform:scale(1.04)}
+.p-tag{position:absolute;top:16px;left:16px;background:var(--e500);color:var(--ivory);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;padding:4px 12px;font-weight:500;font-family:'Syne',sans-serif}
+.p-body{padding:24px;flex:1;display:flex;flex-direction:column;border-top:none}
+.p-price{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:var(--e500);margin-bottom:6px;letter-spacing:-.01em}
+.p-name{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;color:var(--ink);margin-bottom:5px}
+.p-loc{font-size:.7rem;color:var(--muted);display:flex;align-items:center;gap:4px}
+.p-loc svg{width:10px;height:10px;stroke:var(--e400);fill:none;stroke-width:2;flex-shrink:0}
+.p-divider{height:1px;background:var(--border);margin:16px 0}
+.p-feats{display:flex;gap:16px;flex-wrap:wrap}
+.pf{font-size:.67rem;color:var(--muted);display:flex;align-items:center;gap:4px}
+.pf svg{width:11px;height:11px;stroke:var(--e400);fill:none;stroke-width:1.5}
+
+/* ── ABOUT SPLIT ── */
+#about{background:var(--e800);padding:0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;min-height:600px}
+.about-img{position:relative;overflow:hidden}
+.about-img img{width:100%;height:100%;object-fit:cover;opacity:.6;display:block}
+.about-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent,var(--e800))}
+.about-content{padding:100px 80px 100px 60px;display:flex;flex-direction:column;justify-content:center}
+.about-content .sec-label{color:var(--e300)}
+.about-content .sec-label::before{background:var(--e300)}
+.about-content .sec-h{color:var(--ivory)}
+.about-content .sec-h em{color:var(--e300)}
+.about-content .sec-p{color:rgba(250,250,247,.5);margin-bottom:40px}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.06);margin-top:44px}
+.as{background:var(--e800);padding:24px 20px}
+.as-n{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--e300);display:block;line-height:1}
+.as-l{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(250,250,247,.35);display:block;margin-top:5px}
+.about-certs{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.cert{border:1px solid rgba(255,255,255,.1);padding:10px 18px;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(250,250,247,.4);transition:all .3s}
+.cert:hover{border-color:var(--e300);color:var(--e300)}
+
+/* ── FEATURES ── */
+#features{background:var(--ivory2)}
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-top:64px}
+.feat{background:var(--ivory2);padding:40px 32px;position:relative;overflow:hidden;transition:background .3s}
+.feat:hover{background:var(--ivory)}
+.feat-line{position:absolute;top:0;left:0;right:0;height:2px;background:var(--e500);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.feat:hover .feat-line{transform:scaleX(1)}
+.feat-ico{width:44px;height:44px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:24px;transition:border-color .3s,background .3s}
+.feat:hover .feat-ico{border-color:var(--e400);background:var(--e50)}
+.feat-ico svg{width:18px;height:18px;stroke:var(--e500);fill:none;stroke-width:1.5}
+.feat-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:10px}
+.feat-desc{font-size:.77rem;font-weight:300;line-height:1.8;color:var(--muted)}
+
+/* ── PROCESS ── */
+#process{background:var(--ivory)}
+.proc-inner{display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:start;margin-top:64px}
+.proc-left{}
+.proc-right{display:flex;flex-direction:column;gap:0}
+.proc-item{display:grid;grid-template-columns:56px 1fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--border);transition:background .25s;cursor:default}
+.proc-item:last-child{border-bottom:none}
+.proc-n{width:44px;height:44px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:.85rem;font-weight:700;color:var(--muted);transition:all .3s;flex-shrink:0}
+.proc-item:hover .proc-n{background:var(--e500);border-color:var(--e500);color:var(--ivory)}
+.proc-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:8px}
+.proc-desc{font-size:.78rem;font-weight:300;line-height:1.8;color:var(--muted)}
+
+/* ── TESTIMONIALS ── */
+#testimonials{background:var(--ivory2)}
+.testi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);margin-top:56px}
+.t-card{background:var(--ivory2);padding:44px;transition:background .3s;position:relative}
+.t-card:hover{background:var(--ivory)}
+.t-stars{font-size:.72rem;letter-spacing:4px;color:var(--e400);margin-bottom:18px;display:block}
+.t-text{font-size:.88rem;font-weight:300;line-height:1.9;color:var(--text);margin-bottom:28px;font-style:italic}
+.t-author{display:flex;align-items:center;gap:12px}
+.t-av{width:40px;height:40px;background:var(--e500);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:.9rem;color:var(--ivory);font-weight:700;flex-shrink:0}
+.t-name{font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700;color:var(--ink)}
+.t-role{font-size:.65rem;color:var(--muted);margin-top:2px;letter-spacing:.05em}
+.t-num{position:absolute;top:24px;right:28px;font-family:'Syne',sans-serif;font-size:3.5rem;font-weight:800;color:rgba(30,107,48,.05);line-height:1}
+
+/* ── CTA ── */
+#cta{background:var(--e500);padding:100px 0}
+.cta-wrap{max-width:1280px;margin:0 auto;padding:0 56px;display:grid;grid-template-columns:1fr auto;gap:60px;align-items:center}
+.cta-text .cta-h{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:800;color:var(--ivory);letter-spacing:-.02em;line-height:1.05}
+.cta-text .cta-p{font-size:.88rem;font-weight:300;color:rgba(250,250,247,.65);margin-top:12px;max-width:480px;line-height:1.8}
+.cta-actions{display:flex;flex-direction:column;gap:12px;align-items:flex-end;flex-shrink:0}
+.btn-ivory{background:var(--ivory);color:var(--e600);padding:14px 32px;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;text-decoration:none;transition:all .25s;font-family:'Syne',sans-serif;display:inline-block;white-space:nowrap}
+.btn-ivory:hover{background:var(--ivory2)}
+.btn-outline-w{border:1px solid rgba(250,250,247,.3);color:var(--ivory);padding:14px 32px;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;text-decoration:none;transition:all .25s;font-family:'Syne',sans-serif;display:inline-block;white-space:nowrap}
+.btn-outline-w:hover{border-color:var(--ivory);background:rgba(250,250,247,.08)}
+
+/* ── CONTACT ── */
+#contact{background:var(--ivory)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:100px;align-items:start;margin-top:64px}
+.c-info{}
+.c-detail{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--border)}
+.c-detail:first-of-type{border-top:1px solid var(--border)}
+.c-ico{width:38px;height:38px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s}
+.c-detail:hover .c-ico{border-color:var(--e400);background:var(--e50)}
+.c-ico svg{width:15px;height:15px;stroke:var(--e500);fill:none;stroke-width:1.5}
+.c-l{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+.c-v{font-size:.85rem;color:var(--ink);font-weight:400}
+.c-v a{color:var(--ink);text-decoration:none;transition:color .25s}
+.c-v a:hover{color:var(--e500)}
+.map{height:200px;border:1px solid var(--border);overflow:hidden;margin-top:32px;position:relative}
+.map iframe{width:100%;height:100%;border:none;filter:saturate(.2)}
+.map::after{content:'AL MANAKH · SHARJAH';position:absolute;bottom:0;left:0;right:0;background:rgba(250,250,247,.9);text-align:center;padding:7px;font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--e500);font-weight:500}
+
+/* Form */
+.c-form{}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:500}
+.fg input,.fg select,.fg textarea{width:100%;background:var(--ivory2);border:1px solid var(--border);color:var(--ink);padding:13px 16px;font-family:'Inter',sans-serif;font-size:.83rem;font-weight:300;outline:none;transition:border-color .25s,background .25s;resize:none;-webkit-appearance:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--e400);background:var(--ivory)}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--muted2)}
+.fg select option{background:var(--ivory)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f-submit{width:100%;background:var(--e500);color:var(--ivory);border:none;padding:15px;font-family:'Syne',sans-serif;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;transition:background .25s;margin-top:8px}
+.f-submit:hover{background:var(--e600)}
+
+/* ── FOOTER ── */
+footer{background:var(--e900);padding:72px 0 28px;border-top:1px solid rgba(255,255,255,.04)}
+.footer-grid{max-width:1280px;margin:0 auto;padding:0 56px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:56px;margin-bottom:56px}
+.f-brand-p{font-size:.78rem;font-weight:300;line-height:1.9;color:rgba(250,250,247,.35);max-width:240px;margin-top:18px}
+.f-social{display:flex;gap:8px;margin-top:22px}
+.f-soc{width:32px;height:32px;border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:rgba(250,250,247,.35);text-decoration:none;font-size:.65rem;transition:all .3s}
+.f-soc:hover{border-color:var(--e300);color:var(--e300)}
+.fc h6{font-family:'Syne',sans-serif;font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--e300);margin-bottom:20px;font-weight:600}
+.fc ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.fc ul li a{font-size:.76rem;font-weight:300;color:rgba(250,250,247,.35);text-decoration:none;transition:color .25s}
+.fc ul li a:hover{color:rgba(250,250,247,.75)}
+.f-bottom{max-width:1280px;margin:0 auto;padding:24px 56px 0;border-top:1px solid rgba(255,255,255,.05);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.f-bottom p{font-size:.66rem;color:rgba(250,250,247,.25)}
+.f-bottom .g{color:var(--e300)}
+
+/* ── ANIMATIONS ── */
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.reveal.on{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1060px){
+  #hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .hero-left::after{display:none}
+  .about-grid{grid-template-columns:1fr}
+  .about-img{height:300px}
+  .about-img::after{background:linear-gradient(to top,var(--e800),transparent)}
+  .feat-grid{grid-template-columns:1fr 1fr}
+  .prop-grid{grid-template-columns:1fr 1fr}
+  .cta-wrap{grid-template-columns:1fr}
+  .cta-actions{align-items:flex-start;flex-direction:row}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .proc-inner{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  #nav{padding:0 24px}
+  .nav-links,.nav-right{display:none}
+  .ham{display:flex}
+  .wrap,.cta-wrap,.footer-grid,.f-bottom{padding:0 24px}
+  section{padding:80px 0}
+  #hero{padding-top:72px}
+  .hero-left{padding:60px 24px}
+  .hero-metrics{flex-wrap:wrap;gap:20px}
+  .hm{border-right:none;padding:0!important}
+  .svc-item{grid-template-columns:40px 1fr auto;gap:16px}
+  .svc-desc{display:none}
+  .feat-grid{grid-template-columns:1fr}
+  .prop-grid{grid-template-columns:1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr;gap:60px}
+  .frow{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:36px}
+  .f-bottom{flex-direction:column;text-align:center}
+  .cta-actions{flex-direction:column}
+  .about-content{padding:60px 24px}
+}
+</style>
+</head>
+<body>
+
+<div id="dot"></div>
+<div id="ring"></div>
+
+<!-- Mobile -->
+<div class="mob" id="mob">
+  <button class="mob-close" id="mob-x">✕</button>
+  <a href="#services" onclick="mc()">Services</a>
+  <a href="#properties" onclick="mc()">Properties</a>
+  <a href="#about" onclick="mc()">About</a>
+  <a href="#process" onclick="mc()">Process</a>
+  <a href="#contact" onclick="mc()">Contact</a>
+  <div class="mob-bottom">
+    <a href="tel:+97156764443">+971 56 764 4443</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">
+    <div class="nl-mark">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+    </div>
+    <div class="nl-text">
+      <span class="t1">Burj Al Mas</span>
+      <span class="t2">Real Estate</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#properties">Properties</a>
+    <a href="#about">About</a>
+    <a href="#process">Process</a>
+    <a href="#testimonials">Reviews</a>
+  </div>
+  <div class="nav-right">
+    <a href="tel:+97156764443" class="nav-tel">+971 56 764 4443</a>
+    <a href="#contact" class="nav-cta">Enquire</a>
+  </div>
+  <button class="ham" id="ham"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-tag"><span>Sharjah · UAE · 5.0★ Rated</span></div>
+    <h1 class="hero-h1">
+      Find<br/>
+      Your<br/>
+      <span class="em">Dream</span><br/>
+      <span class="thin">Property.</span>
+    </h1>
+    <p class="hero-sub">Burj Al Mas Real Estate — Sharjah's most trusted agency for luxury buying, selling, investing and property management across the UAE.</p>
+    <div class="hero-actions">
+      <a href="#properties" class="btn-fill">Browse Properties</a>
+      <a href="#contact" class="btn-line">Free Consultation</a>
+    </div>
+    <div class="hero-metrics">
+      <div class="hm">
+        <span class="hm-n">5.0<span class="unit">★</span></span>
+        <span class="hm-l">Rated Agency</span>
+      </div>
+      <div class="hm">
+        <span class="hm-n">500<span class="unit">+</span></span>
+        <span class="hm-l">Properties Sold</span>
+      </div>
+      <div class="hm">
+        <span class="hm-n">10<span class="unit">+</span></span>
+        <span class="hm-l">Years Active</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=1000&q=80" alt="Luxury Property Sharjah"/>
+    <div class="hero-badge">
+      <div class="hb-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+      </div>
+      <div class="hb-text">
+        <span class="hb-n">UAE Licensed Agency</span>
+        <span class="hb-l">Verified & Trusted</span>
+      </div>
+    </div>
+    <div class="hero-tag-float">New Listings Available</div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <div class="ti">Luxury Villas</div>
+    <div class="ti">Commercial Property</div>
+    <div class="ti">Land & Plots</div>
+    <div class="ti">Property Rentals</div>
+    <div class="ti">Investment Advisory</div>
+    <div class="ti">Property Management</div>
+    <div class="ti">Warehouse Sales</div>
+    <div class="ti">Off-Plan Projects</div>
+    <div class="ti">Luxury Villas</div>
+    <div class="ti">Commercial Property</div>
+    <div class="ti">Land & Plots</div>
+    <div class="ti">Property Rentals</div>
+    <div class="ti">Investment Advisory</div>
+    <div class="ti">Property Management</div>
+    <div class="ti">Warehouse Sales</div>
+    <div class="ti">Off-Plan Projects</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="svc-header reveal">
+      <div>
+        <div class="sec-label">What We Offer</div>
+        <h2 class="sec-h">Our <em>Services</em></h2>
+      </div>
+      <p class="sec-p">Every real estate need covered — with precision, transparency, and a personal touch that sets Burj Al Mas apart.</p>
+    </div>
+    <div class="svc-list reveal">
+      <div class="svc-item">
+        <span class="svc-num">01</span>
+        <span class="svc-name">Property Buying & Sales</span>
+        <span class="svc-desc">End-to-end guidance for buying and selling residential and commercial properties across Sharjah and the UAE.</span>
+        <div class="svc-arrow"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></div>
+      </div>
+      <div class="svc-item">
+        <span class="svc-num">02</span>
+        <span class="svc-name">Luxury Property</span>
+        <span class="svc-desc">Exclusive access to Sharjah's finest villas, penthouses and signature ultra-premium developments.</span>
+        <div class="svc-arrow"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></div>
+      </div>
+      <div class="svc-item">
+        <span class="svc-num">03</span>
+        <span class="svc-name">Land Leasing & Sales</span>
+        <span class="svc-desc">Residential, commercial and industrial plots sourced strategically for maximum investment return.</span>
+        <div class="svc-arrow"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></div>
+      </div>
+      <div class="svc-item">
+        <span class="svc-num">04</span>
+        <span class="svc-name">Property Rentals</span>
+        <span class="svc-desc">Residential and commercial rentals brokered with care — the right tenants, the right price, every time.</span>
+        <div class="svc-arrow"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></div>
+      </div>
+      <div class="svc-item">
+        <span class="svc-num">05</span>
+        <span class="svc-name">Property Management</span>
+        <span class="svc-desc">Hassle-free management — tenant sourcing, maintenance, rent collection and full investor reporting.</span>
+        <div class="svc-arrow"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></div>
+      </div>
+      <div class="svc-item">
+        <span class="svc-num">06</span>
+        <span class="svc-name">Commercial & Warehouses</span>
+        <span class="svc-desc">Offices, retail spaces and industrial warehouses for purchase or lease across prime UAE locations.</span>
+        <div class="svc-arrow"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROPERTIES -->
+<section id="properties">
+  <div class="wrap">
+    <div class="prop-head reveal">
+      <div>
+        <div class="sec-label">Featured Listings</div>
+        <h2 class="sec-h">Selected <em>Properties</em></h2>
+      </div>
+      <a href="#contact" class="btn-line">View All</a>
+    </div>
+    <div class="prop-grid reveal">
+      <div class="p-card tall">
+        <div class="p-img">
+          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=700&q=80" alt="Villa"/>
+          <span class="p-tag">For Sale</span>
+        </div>
+        <div class="p-body">
+          <div class="p-price">AED 3,500,000</div>
+          <div class="p-name">Grand Villa — Al Manakh</div>
+          <div class="p-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Al Qasimiah, Sharjah</div>
+          <div class="p-divider"></div>
+          <div class="p-feats">
+            <span class="pf"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>5 Beds</span>
+            <span class="pf"><svg viewBox="0 0 24 24"><path d="M4 12h16M4 6h16M4 18h16"/></svg>6 Baths</span>
+            <span class="pf"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/></svg>6,200 sqft</span>
+          </div>
+        </div>
+      </div>
+      <div class="p-card">
+        <div class="p-img">
+          <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80" alt="Apartment"/>
+          <span class="p-tag">For Rent</span>
+        </div>
+        <div class="p-body">
+          <div class="p-price">AED 85,000/yr</div>
+          <div class="p-name">Luxury Apartment</div>
+          <div class="p-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Sharjah Waterfront</div>
+          <div class="p-divider"></div>
+          <div class="p-feats">
+            <span class="pf"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>3 Beds</span>
+            <span class="pf"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/></svg>1,850 sqft</span>
+          </div>
+        </div>
+      </div>
+      <div class="p-card">
+        <div class="p-img">
+          <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80" alt="Office"/>
+          <span class="p-tag">Commercial</span>
+        </div>
+        <div class="p-body">
+          <div class="p-price">AED 1,200,000</div>
+          <div class="p-name">Prime Office Space</div>
+          <div class="p-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Business District, Sharjah</div>
+          <div class="p-divider"></div>
+          <div class="p-feats">
+            <span class="pf"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/></svg>Office</span>
+            <span class="pf"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/></svg>4,200 sqft</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="padding:0">
+  <div class="about-grid">
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80" alt="Luxury UAE Property"/>
+    </div>
+    <div class="about-content reveal">
+      <div class="sec-label">Our Story</div>
+      <h2 class="sec-h">A Decade of<br/><em>Trust & Results</em></h2>
+      <p class="sec-p">Located at Ibrahim Mohammed Al Midfa Street, Al Manakh, Sharjah — Burj Al Mas has built an unmatched reputation across the UAE by putting clients first, always. Our 5.0-star Google rating reflects thousands of satisfied clients who trusted us with their most important decisions.</p>
+      <div class="about-stats">
+        <div class="as"><span class="as-n">5.0★</span><span class="as-l">Google Rating</span></div>
+        <div class="as"><span class="as-n">500+</span><span class="as-l">Deals Closed</span></div>
+        <div class="as"><span class="as-n">10+</span><span class="as-l">Years Active</span></div>
+        <div class="as"><span class="as-n">9</span><span class="as-l">Services Offered</span></div>
+      </div>
+      <div class="about-certs">
+        <div class="cert">UAE Licensed</div>
+        <div class="cert">Sharjah Registered</div>
+        <div class="cert">Verified Agency</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <div style="text-align:center" class="reveal">
+      <div class="sec-label" style="justify-content:center">Why Choose Us</div>
+      <h2 class="sec-h" style="text-align:center">What Sets Us <em>Apart</em></h2>
+    </div>
+    <div class="feat-grid reveal">
+      <div class="feat">
+        <div class="feat-line"></div>
+        <div class="feat-ico"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg></div>
+        <div class="feat-title">Perfect 5-Star Rating</div>
+        <p class="feat-desc">A spotless Google record built through consistent excellence, ethical practice and genuine care for every client.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-line"></div>
+        <div class="feat-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg></div>
+        <div class="feat-title">Fast, Transparent Deals</div>
+        <p class="feat-desc">We streamline every transaction — no hidden fees, no delays. From offer to keys, we move at your pace.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-line"></div>
+        <div class="feat-ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <div class="feat-title">Dedicated Expert Team</div>
+        <p class="feat-desc">Our agents combine deep local knowledge with genuine dedication — always working in your interest.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-line"></div>
+        <div class="feat-ico"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+        <div class="feat-title">Best Negotiated Value</div>
+        <p class="feat-desc">We fight for the strongest price on every deal — buyers and sellers both leave satisfied.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-label">How It Works</div>
+      <h2 class="sec-h">Simple. Clear. <em>Effective.</em></h2>
+    </div>
+    <div class="proc-inner reveal">
+      <div class="proc-left">
+        <p class="sec-p">Our streamlined four-step process removes the stress from property transactions and keeps you in control at every stage.</p>
+        <br/><br/>
+        <a href="#contact" class="btn-fill">Start Today</a>
+      </div>
+      <div class="proc-right">
+        <div class="proc-item">
+          <div class="proc-n">01</div>
+          <div>
+            <div class="proc-title">Consultation</div>
+            <p class="proc-desc">We start by understanding your goals, budget and timeline — no pressure, just an honest conversation about what's right for you.</p>
+          </div>
+        </div>
+        <div class="proc-item">
+          <div class="proc-n">02</div>
+          <div>
+            <div class="proc-title">Property Curation</div>
+            <p class="proc-desc">We shortlist only the properties that genuinely match your criteria, saving your time and ensuring quality at every option presented.</p>
+          </div>
+        </div>
+        <div class="proc-item">
+          <div class="proc-n">03</div>
+          <div>
+            <div class="proc-title">Negotiation & Offer</div>
+            <p class="proc-desc">We arrange private viewings and negotiate aggressively on your behalf to secure the best possible terms and price.</p>
+          </div>
+        </div>
+        <div class="proc-item">
+          <div class="proc-n">04</div>
+          <div>
+            <div class="proc-title">Completion & Handover</div>
+            <p class="proc-desc">We handle all legal paperwork and administration from contract to key handover — and stay your partner long after closing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="wrap">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:56px" class="reveal">
+      <div>
+        <div class="sec-label">Client Reviews</div>
+        <h2 class="sec-h">What Clients <em>Say</em></h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+        <span style="font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--e500)">5.0</span>
+        <div>
+          <span style="color:var(--e400);font-size:.85rem;letter-spacing:3px;display:block">★★★★★</span>
+          <span style="font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)">Google Rating</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="t-card">
+        <div class="t-num">01</div>
+        <span class="t-stars">★★★★★</span>
+        <p class="t-text">"Burj Al Mas made the entire property buying process effortless. Their team is professional, knowledgeable about the Sharjah market, and genuinely invested in getting you the best result. I found my perfect villa with zero stress."</p>
+        <div class="t-author">
+          <div class="t-av">A</div>
+          <div>
+            <div class="t-name">Ahmed Al Rashidi</div>
+            <div class="t-role">Property Buyer · Sharjah</div>
+          </div>
+        </div>
+      </div>
+      <div class="t-card">
+        <div class="t-num">02</div>
+        <span class="t-stars">★★★★★</span>
+        <p class="t-text">"I have worked with many agencies across the UAE and none come close to the level of integrity and expertise at Burj Al Mas. They closed my commercial investment in record time and at a price that exceeded my expectations."</p>
+        <div class="t-author">
+          <div class="t-av">F</div>
+          <div>
+            <div class="t-name">Fatima Khalid</div>
+            <div class="t-role">Commercial Investor · UAE</div>
+          </div>
+        </div>
+      </div>
+      <div class="t-card">
+        <div class="t-num">03</div>
+        <span class="t-stars">★★★★★</span>
+        <p class="t-text">"Found me the perfect apartment in two days. The service was personal, prompt and the team clearly cares deeply about your outcome. I will return for every property decision I make."</p>
+        <div class="t-author">
+          <div class="t-av">S</div>
+          <div>
+            <div class="t-name">Sara Al Naqbi</div>
+            <div class="t-role">Tenant · Sharjah Waterfront</div>
+          </div>
+        </div>
+      </div>
+      <div class="t-card">
+        <div class="t-num">04</div>
+        <span class="t-stars">★★★★★</span>
+        <p class="t-text">"Their property management service has taken all the stress out of being a landlord. Full transparency, excellent tenant selection, and returns that have consistently exceeded my projections. Highly recommended."</p>
+        <div class="t-author">
+          <div class="t-av">M</div>
+          <div>
+            <div class="t-name">Mohammed Hassan</div>
+            <div class="t-role">Property Investor · UAE</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" style="padding:0">
+  <div style="background:var(--e500);padding:100px 0">
+    <div class="cta-wrap reveal">
+      <div class="cta-text">
+        <h2 class="cta-h">Ready to Find Your<br/>Perfect Property?</h2>
+        <p class="cta-p">Speak with our team today. Whether buying, selling, renting or investing — Burj Al Mas is here to guide you every step of the way.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="tel:+97156764443" class="btn-ivory">Call +971 56 764 4443</a>
+        <a href="https://wa.me/97156764443?text=Hello%20Burj%20Al%20Mas%2C%20I%20am%20interested%20in%20your%20property%20services." target="_blank" class="btn-outline-w">WhatsApp Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-label">Get In Touch</div>
+      <h2 class="sec-h">Let's Talk <em>Property</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="c-info reveal">
+        <p class="sec-p" style="margin-top:0;margin-bottom:8px">Our team is available to assist with viewings, valuations, and investment advice. Reach out today.</p>
+        <div class="c-detail">
+          <div class="c-ico"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div>
+            <span class="c-l">Office</span>
+            <span class="c-v">Ibrahim Mohammed Al Midfa Street, Al Manakh, Hay Al Qasimiah, Sharjah, UAE</span>
+          </div>
+        </div>
+        <div class="c-detail">
+          <div class="c-ico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.22 1.19 2 2 0 012.2 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+          <div>
+            <span class="c-l">Phone & WhatsApp</span>
+            <span class="c-v"><a href="tel:+97156764443">+971 56 764 4443</a></span>
+          </div>
+        </div>
+        <div class="c-detail">
+          <div class="c-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg></div>
+          <div>
+            <span class="c-l">Hours</span>
+            <span class="c-v">Monday – Saturday: 9:00 AM – 7:00 PM</span>
+          </div>
+        </div>
+        <div class="map">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3607.5799073634374!2d55.38296431500928!3d25.357773083773!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f5d8dc8c07481%3A0x900d7f4bdb93e2b4!2sAl%20Manakh%2C%20Sharjah!5e0!3m2!1sen!2sae!4v1610000000000" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="c-form reveal reveal-delay-1">
+        <div class="fg">
+          <label>Full Name</label>
+          <input type="text" id="fn" placeholder="Mohammed Al Rashidi"/>
+        </div>
+        <div class="frow">
+          <div class="fg">
+            <label>Phone</label>
+            <input type="tel" id="fp" placeholder="+971 XX XXX XXXX"/>
+          </div>
+          <div class="fg">
+            <label>Email</label>
+            <input type="email" id="fe" placeholder="your@email.com"/>
+          </div>
+        </div>
+        <div class="fg">
+          <label>Service Required</label>
+          <select id="fs">
+            <option>Select a service...</option>
+            <option>Buying a Property</option>
+            <option>Selling a Property</option>
+            <option>Property Rental</option>
+            <option>Luxury Property</option>
+            <option>Land / Plot Purchase</option>
+            <option>Property Management</option>
+            <option>Commercial Space</option>
+            <option>Warehouse / Industrial</option>
+            <option>Investment Advisory</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Budget (AED)</label>
+          <select id="fb">
+            <option>Select budget range...</option>
+            <option>Under 500,000</option>
+            <option>500,000 – 1,000,000</option>
+            <option>1,000,000 – 2,500,000</option>
+            <option>2,500,000 – 5,000,000</option>
+            <option>5,000,000+</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Message</label>
+          <textarea id="fm" rows="5" placeholder="Tell us about your property requirements..."></textarea>
+        </div>
+        <button class="f-submit" onclick="sendWA(event)">Send Enquiry via WhatsApp →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a href="#hero" class="nav-logo" style="text-decoration:none">
+        <div class="nl-mark"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg></div>
+        <div class="nl-text">
+          <span class="t1" style="color:var(--ivory)">Burj Al Mas</span>
+          <span class="t2" style="color:rgba(250,250,247,.3)">Real Estate</span>
+        </div>
+      </a>
+      <p class="f-brand-p">Sharjah's most trusted real estate agency. Connecting clients with exceptional UAE properties for over a decade.</p>
+      <div class="f-social">
+        <a href="#" class="f-soc">f</a>
+        <a href="#" class="f-soc">ig</a>
+        <a href="https://wa.me/97156764443" target="_blank" class="f-soc">wa</a>
+        <a href="#" class="f-soc">in</a>
+      </div>
+    </div>
+    <div class="fc">
+      <h6>Services</h6>
+      <ul>
+        <li><a href="#services">Buying & Selling</a></li>
+        <li><a href="#services">Luxury Property</a></li>
+        <li><a href="#services">Rentals</a></li>
+        <li><a href="#services">Land & Plots</a></li>
+        <li><a href="#services">Management</a></li>
+        <li><a href="#services">Commercial</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h6>Company</h6>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#properties">Listings</a></li>
+        <li><a href="#process">Our Process</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h6>Contact</h6>
+      <ul>
+        <li><a href="tel:+97156764443">+971 56 764 4443</a></li>
+        <li><a href="#">Al Manakh, Sharjah</a></li>
+        <li><a href="#">Mon–Sat 9AM–7PM</a></li>
+        <li><a href="mailto:info@burjalmas.ae">info@burjalmas.ae</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <p>© 2025 <span class="g">Burj Al Mas Real Estate</span>. All rights reserved.</p>
+    <p>Al Manakh · Al Qasimiah · Sharjah, UAE · <span class="g">★★★★★ 5.0</span></p>
+  </div>
+</footer>
+
+<script>
+// ── CURSOR ──
+const dot=document.getElementById('dot'),ring=document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  dot.style.cssText=`left:${mx}px;top:${my}px;transform:translate(-50%,-50%)`;
+});
+(function loop(){rx+=(mx-rx)*.09;ry+=(my-ry)*.09;ring.style.cssText=`left:${rx}px;top:${ry}px;transform:translate(-50%,-50%)`;requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,input,select,textarea').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.width='50px';ring.style.height='50px';ring.style.borderColor='var(--e500)'});
+  el.addEventListener('mouseleave',()=>{ring.style.width='32px';ring.style.height='32px';ring.style.borderColor='var(--e400)'});
+});
+
+// ── NAV ──
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>50));
+
+// ── MOBILE ──
+document.getElementById('ham').addEventListener('click',()=>document.getElementById('mob').classList.add('open'));
+document.getElementById('mob-x').addEventListener('click',mc);
+function mc(){document.getElementById('mob').classList.remove('open')}
+
+// ── REVEAL ──
+new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.08})
+  .observe=function(el){el.style.transitionDelay=el.classList.contains('reveal-delay-1')?'.12s':el.classList.contains('reveal-delay-2')?'.24s':'0s';IntersectionObserver.prototype.observe.call(this,el)};
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(r=>io.observe(r));
+
+// ── COUNTER ──
+const io2=new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting){
+    countUp('.hm-n',500,'+',1);
+    io2.disconnect();
+  }
+},{threshold:.5});
+const hm=document.querySelector('.hero-metrics');
+if(hm)io2.observe(hm);
+function countUp(sel,target,suffix,idx){
+  const els=document.querySelectorAll(sel);
+  if(!els[idx])return;
+  const el=els[idx];const orig=el.innerHTML;let n=0;
+  const t=setInterval(()=>{n+=Math.ceil(target/50);if(n>=target){el.innerHTML=target+suffix+(el.querySelector('.unit')?`<span class="unit">${el.querySelector('.unit').textContent}</span>`:'');clearInterval(t)}else{el.innerHTML=n+suffix}},20);
+}
+
+// ── WHATSAPP ──
+function sendWA(e){
+  e.preventDefault();
+  const n=document.getElementById('fn').value.trim()||'Not provided';
+  const p=document.getElementById('fp').value.trim()||'Not provided';
+  const em=document.getElementById('fe').value.trim()||'Not provided';
+  const s=document.getElementById('fs').value||'Not selected';
+  const b=document.getElementById('fb').value||'Not selected';
+  const m=document.getElementById('fm').value.trim()||'No message';
+  const txt=`🏠 *New Enquiry — Burj Al Mas Website*\n\n👤 *Name:* ${n}\n📞 *Phone:* ${p}\n📧 *Email:* ${em}\n🏢 *Service:* ${s}\n💰 *Budget:* ${b}\n💬 *Message:* ${m}`;
+  window.open(`https://wa.me/97156764443?text=${encodeURIComponent(txt)}`,'_blank');
+  const btn=e.target;
+  btn.textContent='✓ Opening WhatsApp...';
+  btn.style.background='#1a5429';
+  setTimeout(()=>{btn.textContent='Send Enquiry via WhatsApp →';btn.style.background=''},4000);
+}
+</script>
+</body>
+</html>
